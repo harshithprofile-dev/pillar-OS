@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pillar OS</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="theme-focus">
+    <div class="app-container">
+        <header class="main-header">
+            <div class="header-top">
+                <h1 id="day-display">---</h1>
+                <div class="header-actions">
+                    <button id="mode-toggle" class="icon-btn">🌓</button>
+                    <div class="streak-badge">🔥 <span id="streak-count">0</span></div>
+                </div>
+            </div>
+            <div class="overall-progress"><div id="progress-fill"></div></div>
+        </header>
+
+        <nav class="tab-bar">
+            <button class="tab-btn active" data-target="dashboard">Focus</button>
+            <button class="tab-btn" data-target="weekly-view">Week</button>
+            <button class="tab-btn" data-target="selfcare">Body</button>
+            <button class="tab-btn" data-target="stats">Stats</button>
+        </nav>
+
+        <main>
+            <section id="dashboard" class="tab-content active">
+                <div class="card timer-card">
+                    <h2 id="timer-title">Deep Work</h2>
+                    <div class="timer-input-group">
+                        <input type="number" id="mins" value="45" min="0">
+                        <span>:</span>
+                        <input type="number" id="secs" value="00" min="0" max="59">
+                    </div>
+                    <div class="timer-controls">
+                        <button id="timer-toggle" class="btn-primary">Start</button>
+                        <button id="timer-reset" class="btn-secondary">Reset</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Today's Tasks</h3>
+                        <button onclick="addNewTask()" class="add-btn">+</button>
+                    </div>
+                    <div id="study-tasks" class="checklist"></div>
+                </div>
+            </section>
+
+            <section id="weekly-view" class="tab-content">
+                <div class="card">
+                    <h2>Weekly Table</h2>
+                    <div class="table-container">
+                        <table class="schedule-table">
+                            <thead><tr><th>Day</th><th>Deep</th><th>Sec</th><th>Skill</th></tr></thead>
+                            <tbody id="full-schedule-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="selfcare" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Body & Glow Up</h2>
+                        <button onclick="addBodyTask()" class="add-btn">+</button>
+                    </div>
+                    <div id="selfcare-tasks" class="checklist"></div>
+                </div>
+            </section>
+
+            <section id="stats" class="tab-content">
+                <div class="card"><canvas id="performanceChart"></canvas></div>
+                <div class="card">
+                    <div id="history-list"></div>
+                    <button class="btn-secondary" style="width:100%" onclick="clearHistory()">Reset All</button>
+                </div>
+            </section>
+        </main>
+    </div>
+    <audio id="timer-sound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3"></audio>
+    <script src="app.js"></script>
+</body>
+</html>
